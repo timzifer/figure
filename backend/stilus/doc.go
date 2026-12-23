@@ -1,17 +1,17 @@
 // Package stilus renders figure charts through github.com/timzifer/stilus, a
 // sparse CPU rasterizer with no dependencies, and draws text through
-// github.com/go-opentype/opentype.
+// github.com/timzifer/forma.
 //
 // This is a separate Go module. Importing figure's core gets you a stdlib-only
 // dependency graph and SVG output; importing this module adds stilus,
-// opentype and the fonts it embeds, and gets you raster output with zero CGO.
+// forma and the fonts it embeds, and gets you raster output with zero CGO.
 // It is the proposed successor to backend/gg — see docs/adr/0094.
 //
 //	import stilusbackend "github.com/timzifer/figure/backend/stilus"
 //
 //	err := p.Render(stilusbackend.PNG("chart.png"))
 //
-// The module requires Go 1.27.1, because opentype does.
+// The module requires Go 1.27.1, because the module of its fonts does.
 //
 // # What is drawn how
 //
@@ -27,14 +27,13 @@
 //
 // # Text
 //
-// Text is outlines. Each glyph's outline is read once per font out of
-// opentype, scaled to one em, and filled through a stilus.GlyphCache, which
-// rasterises it once per size and subpixel phase and composites it from then
-// on. The outline is in ems rather than design units because the cache
-// quantises the matrix to 1/64 and reads its scale as the em size in pixels.
+// Text is shaped by github.com/timzifer/forma: kerning, ligatures, combining
+// marks, joining scripts and text that runs from right to left. Its raster
+// package fills each glyph's outline once per size and subpixel phase and
+// composites it from then on, and paints colour glyphs in their colours.
 //
-// Measure answers from the font Text draws with. Advances are the font's own
-// widths, unrounded — gg rounds each to a whole pixel, the vector emitters do
+// Measure answers with the same shaped run Text draws. Advances are the font's
+// own widths and kerning, unrounded — gg rounds each to a whole pixel, the vector emitters do
 // not. The font box is OS/2's typographic ascender and descender, with hhea
 // only when both are zero, which is gg's rule; see docs/adr/0094 for why it is
 // gg's rather than the vector emitters'.
@@ -44,9 +43,6 @@
 // common punctuation and mathematical operators, and not CJK or the
 // mathematical angle brackets U+27E8 and U+27E9. [WithFallbackFont] supplies
 // the rest; a rune no face can draw is written as `?`.
-//
-// There is no shaping and no kerning yet. opentype has both; turning them on
-// moves every label's width and is its own change.
 //
 // # Colour
 //

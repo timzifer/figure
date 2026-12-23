@@ -25,11 +25,11 @@ var generations atomic.Uint64
 
 // backend adapts figure's IR onto a stilus canvas.
 type backend struct {
-	img    *image.RGBA
-	c      *st.Canvas
-	fonts  *fontSet
-	glyphs *st.GlyphCache
-	stack  []level
+	img   *image.RGBA
+	c     *st.Canvas
+	fonts *fontSet
+	text  *typesetter
+	stack []level
 
 	w, h  int     // logical size
 	dpr   float64 // device pixels per logical unit
@@ -48,11 +48,11 @@ type backend struct {
 	shader st.ImageShader
 }
 
-func newBackend(img *image.RGBA, w, h int, dpr float64, fonts *fontSet, glyphs *st.GlyphCache) *backend {
-	if glyphs == nil {
-		glyphs = new(st.GlyphCache)
+func newBackend(img *image.RGBA, w, h int, dpr float64, fonts *fontSet, text *typesetter) *backend {
+	if text == nil {
+		text = new(typesetter)
 	}
-	b := &backend{img: img, fonts: fonts, glyphs: glyphs, w: w, h: h, dpr: dpr}
+	b := &backend{img: img, fonts: fonts, text: text, w: w, h: h, dpr: dpr}
 	// A deferred surface's backend has no pixels: its canvas is pointed at a
 	// compositor for each frame it rasterises (Canvas.ResetCompositor).
 	if img != nil {
@@ -65,7 +65,7 @@ func newBackend(img *image.RGBA, w, h int, dpr float64, fonts *fontSet, glyphs *
 }
 
 // reopen points a backend kept by a [Surface] at a new chart: a new or cleared
-// buffer, a size, fonts. Its canvas, glyph cache and buffers stay — that is
+// buffer, a size, fonts. Its canvas, typesetter and buffers stay — that is
 // the reason it is kept — and the buffer gets a generation of its own, because
 // its pixels are not the last chart's any more.
 func (b *backend) reopen(img *image.RGBA, w, h int, dpr float64, fonts *fontSet) {
