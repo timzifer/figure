@@ -6,8 +6,8 @@ github.com/go-opentype/opentype v0.21.1 h1:axfaZjo6acnY9OcFHC/q5gaSqyc/KjuaNJ6Z7
 github.com/go-opentype/opentype v0.21.1/go.mod h1:cyTZyPcwVFR4MTHnCj7a6tk2tGIB6deakpefu/apDjg=
 github.com/timzifer/figure v0.15.0 h1:OyOATrivZXHJLo3fCREeQiXRcJNaaBdp6dlc/1A3fQM=
 github.com/timzifer/figure v0.15.0/go.mod h1:q8KmlPjxcoOTgAe9gR4RNdTCwTb2bzA9CDlNIyzbXtE=
-github.com/timzifer/forma v0.0.0-20261223103403-9e45ed872ed0 h1:tZbKQ6WmWUh0w4afvHJ6Ge4NkKxSNZuTe/oZ/6jPkig=
-github.com/timzifer/forma v0.0.0-20261223103403-9e45ed872ed0/go.mod h1:aFyF3z0z89vUVBSEA4FL5vkk/GVd9aZXqS3CRjwv/y0=
+github.com/timzifer/forma v0.0.0-20261223110103-cf2ae606bf99 h1:SzKQQxfw/5fXLG5Ef7rkUVL72kZ3SkD2QnVM50LG/+A=
+github.com/timzifer/forma v0.0.0-20261223110103-cf2ae606bf99/go.mod h1:aFyF3z0z89vUVBSEA4FL5vkk/GVd9aZXqS3CRjwv/y0=
 github.com/timzifer/forma/raster v0.0.0-20261223101310-f8a920e1c9cf h1:TFuAnXMEPGidtTqbl1op7DUHzCLBcl7tUhJHRDP3eic=
 github.com/timzifer/forma/raster v0.0.0-20261223101310-f8a920e1c9cf/go.mod h1:O0fYGPpu3dj4cuFYqe18dQFEuSpqDrAfKjVTMf4S9fI=
 github.com/timzifer/stilus v0.20.0 h1:GsqwnnwdoHqtNvEgHnvIiekAiKrrQqpujfjWBKZwTng=

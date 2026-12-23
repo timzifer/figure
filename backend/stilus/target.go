@@ -34,8 +34,8 @@ type options struct {
 	jpegQuality int
 }
 
-// WithFont replaces the embedded Go fonts with supplied TrueType or OpenType
-// files.
+// WithFont replaces the embedded Go fonts with supplied files: TrueType or
+// OpenType, also packed as WOFF or WOFF2.
 //
 // Pass bold or italic as nil to reuse regular for that style. Italic is worth
 // supplying for a chart whose labels carry notation: a typesetter sets
@@ -74,6 +74,8 @@ func WithFont(regular, bold, italic []byte) Option {
 // script. A rune no face can draw is written as `?`, which is what backend/pdf
 // writes for a rune outside its encoding: a label that quietly loses a
 // character says something the data does not.
+//
+// The files can be of any format that [WithFont] reads.
 //
 // It composes with [WithFont] in either order, and the font box stays the
 // chart's own font's, so a fallback glyph in one label does not move the

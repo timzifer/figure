@@ -43,9 +43,9 @@ that this backend had are gone.
   measured and drawn takes 8 µs rather than 6.
 - Colour fonts work as fallbacks: an emoji is drawn in its colours.
 - go-opentype/opentype and brotli leave the build; the fonts still come from
-  `go-opentype/fonts`, whose `go.mod` keeps the Go 1.27.1 floor. With them go
-  WOFF and WOFF2: `WithFont` promised TrueType and OpenType files and now reads
-  only those.
+  `go-opentype/fonts`, whose `go.mod` keeps the Go 1.27.1 floor. WOFF and
+  WOFF2 files, which opentype read as well, are unpacked by `forma/woff`; that
+  costs the binary the 120 KB of Brotli's dictionary, as opentype did.
 - forma is private for now, so building this module needs access to it and
   `GOPRIVATE=github.com/timzifer/*`. **`backend/stilus` must not be released
   before forma is public.** The core does not depend on it.

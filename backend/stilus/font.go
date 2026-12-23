@@ -8,6 +8,7 @@ import (
 
 	"github.com/go-opentype/fonts/goregular"
 	"github.com/timzifer/forma/font"
+	"github.com/timzifer/forma/woff"
 )
 
 // face is one parsed font and the font box its labels are placed by.
@@ -20,8 +21,12 @@ type face struct {
 	asc, desc float64
 }
 
-func parseFace(ttf []byte, what string) (*face, error) {
-	f, err := font.Parse(ttf)
+func parseFace(data []byte, what string) (*face, error) {
+	ttf, err := woff.Decode(data) // which leaves a font that is not packed alone
+	var f *font.Font
+	if err == nil {
+		f, err = font.Parse(ttf)
+	}
 	if err != nil {
 		return nil, fmt.Errorf("figure/backend/stilus: parsing the %s font: %w", what, err)
 	}

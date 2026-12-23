@@ -4,8 +4,10 @@ import (
 	"bytes"
 	"image"
 	"math"
+	"os"
 	"testing"
 
+	"github.com/go-opentype/fonts/goregular"
 	"github.com/go-opentype/fonts/notoemoji"
 	"github.com/go-opentype/fonts/notosans"
 	"github.com/go-opentype/fonts/notosansarabic"
@@ -57,6 +59,29 @@ func TestWhatNoFontDrawsIsAQuestionMark(t *testing.T) {
 	}
 	if bytes.Equal(draw("👋", stilusbackend.WithFallbackFont(notoemoji.TTF)).Pix, draw("?").Pix) {
 		t.Error("an emoji in a fallback font is drawn as ?")
+	}
+}
+
+// A font for the web draws what the font packed in it draws.
+func TestWebFonts(t *testing.T) {
+	draw := func(ttf []byte) []byte {
+		b, s := open(t, 100, 40, 1, stilusbackend.WithFont(ttf, nil, nil))
+		b.Text(ir.TextRun{Text: "abc", Font: ir.FontRef{Size: 20}, At: ir.Point{X: 10, Y: 30}, Color: black})
+		flush(t, b)
+		return s.Image().(*image.RGBA).Pix
+	}
+	want := draw(goregular.BoldTTF)
+	for _, name := range []string{"testdata/gobold-abc.woff", "testdata/gobold-abc.woff2"} {
+		data, err := os.ReadFile(name)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if !bytes.Equal(draw(data), want) {
+			t.Errorf("%s draws something else", name)
+		}
+		if _, err := stilusbackend.NewSurface(stilusbackend.WithFont(data[:len(data)/2], nil, nil)).Open(ir.Surface{WidthPx: 9, HeightPx: 9, DPR: 1}); err == nil {
+			t.Errorf("no error for half of %s", name)
+		}
 	}
 }
 

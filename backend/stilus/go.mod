@@ -7,7 +7,7 @@ go 1.27.1
 require (
 	github.com/go-opentype/fonts v0.14.0
 	github.com/timzifer/figure v0.15.0
-	github.com/timzifer/forma v0.0.0-20261223103403-9e45ed872ed0
+	github.com/timzifer/forma v0.0.0-20261223110103-cf2ae606bf99
 	github.com/timzifer/forma/raster v0.0.0-20261223101310-f8a920e1c9cf
 	github.com/timzifer/stilus v0.20.0
 )
