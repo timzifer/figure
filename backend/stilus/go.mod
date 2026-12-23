@@ -6,8 +6,8 @@ go 1.27.1
 
 require (
 	github.com/timzifer/figure v0.15.0
-	github.com/timzifer/forma v0.0.0-20261223113917-5940cb605a7e
+	github.com/timzifer/forma v0.1.0
 	github.com/timzifer/forma/fonts v0.0.0-20261223113917-5940cb605a7e
-	github.com/timzifer/forma/raster v0.0.0-20261223101310-f8a920e1c9cf
+	github.com/timzifer/forma/raster v0.1.0
 	github.com/timzifer/stilus v0.20.0
 )

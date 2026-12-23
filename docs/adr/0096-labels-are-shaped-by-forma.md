@@ -46,9 +46,7 @@ that this backend had are gone.
   `forma/fonts`. forma keeps the floor at Go 1.27. WOFF and
   WOFF2 files, which opentype read as well, are unpacked by `forma/woff`; that
   costs the binary the 120 KB of Brotli's dictionary, as opentype did.
-- forma is private for now, so building this module needs access to it and
-  `GOPRIVATE=github.com/timzifer/*`. **`backend/stilus` must not be released
-  before forma is public.** The core does not depend on it.
+- The core does not depend on forma.
 
 ## Revisit if
 
