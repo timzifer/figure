@@ -8,7 +8,7 @@ This is a six-module repository:
 |---|---|---|
 | `.` | `github.com/timzifer/figure` | **nothing** — the standard library only |
 | `backend/gg` | `github.com/timzifer/figure/backend/gg` | `gogpu/gg`, `x/image` |
-| `backend/stilus` | `github.com/timzifer/figure/backend/stilus` | `timzifer/stilus`, `timzifer/forma` and `go-opentype/fonts` — Go 1.27.1 ([ADR 0094](docs/adr/0094-the-raster-backend-is-stilus.md)) |
+| `backend/stilus` | `github.com/timzifer/figure/backend/stilus` | `timzifer/stilus` and `timzifer/forma` — Go 1.27.1 ([ADR 0094](docs/adr/0094-the-raster-backend-is-stilus.md)) |
 | `backend/gg/gpu` | `github.com/timzifer/figure/backend/gg/gpu` | `gogpu/gg/gpu` → `wgpu`, `naga`, `goffi` |
 | `backend/window` | `github.com/timzifer/figure/backend/window` | `gogpu/gogpu` and `backend/stilus` — Go 1.27.1 |
 | `arrow/v18` | `github.com/timzifer/figure/arrow/v18` | `apache/arrow-go` — its major version is the adapter's ([ADR 0030](docs/adr/0030-arrow-major-version.md)) |

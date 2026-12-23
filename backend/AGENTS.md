@@ -33,7 +33,7 @@ Four things there bite:
   `TestMeasurementAgreesWithTheVectorEmitter` allows. Advances are the font's
   own widths, not gg's whole pixels, and agree with the SVG backend to
   0.01 px.
-- *The module declares Go 1.27.1*, because go-opentype/fonts does, and so does
+- *The module declares Go 1.27.1*, because forma needs Go 1.27, and so does
   `backend/window`, which draws through it. The committed workspace says
   1.27.1 for that reason; every other module still declares 1.25, and CI's
   minimum-toolchain job builds them from a workspace that leaves those two out

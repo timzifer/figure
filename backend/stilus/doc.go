@@ -39,7 +39,7 @@
 // gg's rather than the vector emitters'.
 //
 // The module embeds Go Regular, Go Bold and Go Italic, from
-// github.com/go-opentype/fonts. They cover Latin, Greek, Cyrillic and the
+// github.com/timzifer/forma/fonts. They cover Latin, Greek, Cyrillic and the
 // common punctuation and mathematical operators, and not CJK or the
 // mathematical angle brackets U+27E8 and U+27E9. [WithFallbackFont] supplies
 // the rest; a rune no face can draw is written as `?`.

@@ -6,8 +6,8 @@ import (
 	"math"
 	"sync"
 
-	"github.com/go-opentype/fonts/goregular"
 	"github.com/timzifer/forma/font"
+	"github.com/timzifer/forma/fonts/goregular"
 	"github.com/timzifer/forma/woff"
 )
 
@@ -77,10 +77,10 @@ func defaultFonts() (*fontSet, error) {
 		if s.regular, defaultErr = parseFace(goregular.TTF, "embedded regular"); defaultErr != nil {
 			return
 		}
-		if s.bold, defaultErr = parseFace(goregular.BoldTTF, "embedded bold"); defaultErr != nil {
+		if s.bold, defaultErr = parseFace(goregular.Bold, "embedded bold"); defaultErr != nil {
 			return
 		}
-		if s.italic, defaultErr = parseFace(goregular.ItalicTTF, "embedded italic"); defaultErr != nil {
+		if s.italic, defaultErr = parseFace(goregular.Italic, "embedded italic"); defaultErr != nil {
 			return
 		}
 		defaultSet = &s

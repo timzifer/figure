@@ -42,8 +42,8 @@ that this backend had are gone.
 - A frame costs what it did, in time and in allocations. A label that is
   measured and drawn takes 8 µs rather than 6.
 - Colour fonts work as fallbacks: an emoji is drawn in its colours.
-- go-opentype/opentype and brotli leave the build; the fonts still come from
-  `go-opentype/fonts`, whose `go.mod` keeps the Go 1.27.1 floor. WOFF and
+- go-opentype and brotli leave the build; the fonts come from the module
+  `forma/fonts`. forma keeps the floor at Go 1.27. WOFF and
   WOFF2 files, which opentype read as well, are unpacked by `forma/woff`; that
   costs the binary the 120 KB of Brotli's dictionary, as opentype did.
 - forma is private for now, so building this module needs access to it and

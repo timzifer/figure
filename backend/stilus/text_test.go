@@ -7,12 +7,12 @@ import (
 	"os"
 	"testing"
 
-	"github.com/go-opentype/fonts/goregular"
-	"github.com/go-opentype/fonts/notoemoji"
-	"github.com/go-opentype/fonts/notosans"
-	"github.com/go-opentype/fonts/notosansarabic"
 	stilusbackend "github.com/timzifer/figure/backend/stilus"
 	"github.com/timzifer/figure/ir"
+	"github.com/timzifer/forma/fonts/goregular"
+	"github.com/timzifer/forma/fonts/notoemoji"
+	"github.com/timzifer/forma/fonts/notosans"
+	"github.com/timzifer/forma/fonts/notosansarabic"
 )
 
 // A label is shaped: pairs are kerned, Arabic letters join, and what runs from
@@ -70,7 +70,7 @@ func TestWebFonts(t *testing.T) {
 		flush(t, b)
 		return s.Image().(*image.RGBA).Pix
 	}
-	want := draw(goregular.BoldTTF)
+	want := draw(goregular.Bold)
 	for _, name := range []string{"testdata/gobold-abc.woff", "testdata/gobold-abc.woff2"} {
 		data, err := os.ReadFile(name)
 		if err != nil {

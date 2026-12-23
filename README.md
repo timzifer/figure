@@ -40,7 +40,7 @@ dependencies of its own, still with `CGO_ENABLED=0`.
 | | Dependencies | Output |
 |---|---|---|
 | `github.com/timzifer/figure` | **stdlib only** | SVG, PDF, browser canvas |
-| `github.com/timzifer/figure/backend/stilus` | `stilus`, `forma`, `go-opentype/fonts` — zero CGO, Go 1.27.1 | PNG, JPEG, an in-memory surface |
+| `github.com/timzifer/figure/backend/stilus` | `stilus`, `forma` — zero CGO, Go 1.27.1 | PNG, JPEG, an in-memory surface |
 | `github.com/timzifer/figure/backend/window` | GoGPU (`gogpu`), `backend/stilus` — zero CGO, Go 1.27.1 | a native window |
 | `github.com/timzifer/figure/backend/gg` | GoGPU (`gg`), `x/image` — zero CGO | **deprecated**, removed in v0.20.0 — PNG, JPEG, a surface ([why](docs/adr/0094-the-raster-backend-is-stilus.md)) |
 | `github.com/timzifer/figure/backend/gg/gpu` | GoGPU (`gg/gpu`, `wgpu`) — zero CGO | **deprecated**, removed in v0.20.0 — gg's GPU tier |
@@ -265,7 +265,7 @@ behaviour rather than against a plausible-sounding explanation of it.
 ## License
 
 MIT. The core links nothing; `backend/stilus` links only permissively licensed
-code (stilus and forma are MIT; the Go fonts it embeds, from go-opentype/fonts,
+code (stilus and forma are MIT; the Go fonts it embeds, from forma/fonts,
 are BSD-3-Clause). That is a requirement rather than a
 preference — figure must be embeddable by downstream projects under any
 license.

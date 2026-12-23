@@ -9,13 +9,14 @@ import (
 	"math"
 	"testing"
 
-	"github.com/go-opentype/fonts/dejavusans"
-	"github.com/go-opentype/fonts/goregular"
 	"github.com/timzifer/figure"
 	stilusbackend "github.com/timzifer/figure/backend/stilus"
 	"github.com/timzifer/figure/backend/svg"
 	"github.com/timzifer/figure/geom"
 	"github.com/timzifer/figure/ir"
+	"github.com/timzifer/forma/fonts/goregular"
+	"github.com/timzifer/forma/fonts/notosans"
+	"github.com/timzifer/forma/fonts/notosansarabic"
 )
 
 // open is a backend on a fresh surface, and the surface to read it back from.
@@ -137,17 +138,17 @@ func TestSmallTextIsDrawnAtItsSize(t *testing.T) {
 // A rune the embedded fonts cannot draw is a `?`, and a fallback font that has
 // it draws it instead.
 func TestAMissingRuneIsAQuestionMarkUnlessAFallbackHasIt(t *testing.T) {
-	const bracket = "⟨"
+	const sheen = "ش"
 	draw := func(text string, opts ...stilusbackend.Option) *image.RGBA {
 		b, s := open(t, 60, 40, 1, opts...)
 		b.Text(ir.TextRun{Text: text, Font: ir.FontRef{Size: 20}, At: ir.Point{X: 10, Y: 30}, Color: black})
 		flush(t, b)
 		return s.Image().(*image.RGBA)
 	}
-	if !bytes.Equal(draw(bracket).Pix, draw("?").Pix) {
+	if !bytes.Equal(draw(sheen).Pix, draw("?").Pix) {
 		t.Error("a rune the font lacks was not drawn as ?")
 	}
-	withFallback := draw(bracket, stilusbackend.WithFallbackFont(dejavusans.TTF))
+	withFallback := draw(sheen, stilusbackend.WithFallbackFont(notosansarabic.TTF))
 	if bytes.Equal(withFallback.Pix, draw("?").Pix) {
 		t.Error("a fallback font that has the rune still drew ?")
 	}
@@ -157,7 +158,7 @@ func TestAMissingRuneIsAQuestionMarkUnlessAFallbackHasIt(t *testing.T) {
 }
 
 func TestASuppliedFontIsUsedAndABrokenOneIsAnError(t *testing.T) {
-	b, _ := open(t, 100, 40, 1, stilusbackend.WithFont(dejavusans.TTF, nil, nil))
+	b, _ := open(t, 100, 40, 1, stilusbackend.WithFont(notosans.TTF, nil, nil))
 	d, _ := open(t, 100, 40, 1)
 	run := ir.TextRun{Text: "amplitude", Font: ir.FontRef{Size: 16}}
 	if b.Measure(run).Advance == d.Measure(run).Advance {
