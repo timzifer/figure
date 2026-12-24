@@ -100,13 +100,14 @@ func (f *Font) close(order []uint16) ([]uint16, error) {
 }
 
 // glyphData is glyph g's entry in the glyf table, empty for a glyph with no
-// outline — a space, and every glyph a font leaves blank.
+// outline — a space, and every glyph a font leaves blank. An entry too short
+// for the header every outline begins with has no outline either.
 func (f *Font) glyphData(g uint16) []byte {
 	if int(g)+1 >= len(f.loca) {
 		return nil
 	}
 	lo, hi := f.loca[g], f.loca[g+1]
-	if hi <= lo {
+	if hi < lo+glyphHeader {
 		return nil
 	}
 	return f.glyf[lo:hi]
@@ -120,11 +121,11 @@ func (f *Font) glyphData(g uint16) []byte {
 // and the transform is absent, one value, two, or four.
 func (f *Font) components(g uint16) ([]uint16, error) {
 	d := f.glyphData(g)
-	if len(d) < 10 || int16(binary.BigEndian.Uint16(d)) >= 0 {
+	if len(d) == 0 || int16(binary.BigEndian.Uint16(d)) >= 0 {
 		return nil, nil // simple, or empty
 	}
 	var out []uint16
-	for p := 10; ; {
+	for p := glyphHeader; ; {
 		if p+4 > len(d) {
 			return nil, fmt.Errorf("%w: composite glyph %d is truncated", ErrFormat, g)
 		}
@@ -149,6 +150,10 @@ func (f *Font) components(g uint16) ([]uint16, error) {
 		}
 	}
 }
+
+// glyphHeader is the length of what begins every outline: the number of
+// contours, and the bounds.
+const glyphHeader = 10
 
 // The component flags this package has to understand. They are the ones that
 // decide how long a component record is; the rest describe how the component
@@ -198,7 +203,7 @@ func (f *Font) buildGlyf(order []uint16, remap map[uint16]uint16) ([]byte, []uin
 // which cannot happen after [Font.close] and is checked because a silent
 // out-of-range glyph id is a corrupt font rather than a missing accent.
 func rewriteComposite(d []byte, remap map[uint16]uint16) error {
-	for p := 10; ; {
+	for p := glyphHeader; ; {
 		if p+4 > len(d) {
 			return fmt.Errorf("%w: composite glyph is truncated", ErrFormat)
 		}

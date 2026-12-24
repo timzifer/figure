@@ -21,12 +21,11 @@ v0.19.0 and is removed in v0.20.0 with its GPU tier, and is never tagged v1
 ([ADR 0094](../docs/adr/0094-the-raster-backend-is-stilus.md)).
 Four things there bite:
 
-- *A glyph outline is in ems, not design units.* `stilus.GlyphCache`
-  quantises the matrix's linear part to 1/64 and reads its scale as the em size
-  in pixels. Handed design units, a 16 px label in a 2048-unit font has a scale
-  of 16/2048, which rounds to 1/64 — twice its size — and a 10 px label rounds
-  to zero and is laid out and never drawn. `TestSmallTextIsDrawnAtItsSize` is
-  that bug.
+- *Text is measured as it is drawn: shaped.* Both go through
+  `typesetter.line`, which sets the label with `timzifer/forma`
+  ([ADR 0096](../docs/adr/0096-labels-are-shaped-by-forma.md)). Its advance is
+  the sum of its runs and not the layout's width, which leaves out the spaces
+  at the end and would close up a label that `mathtext` sets in pieces.
 - *The font box is OS/2's, advances are unrounded.* Ascent and descent come
   from `sTypoAscender`/`sTypoDescender`, hhea only when both are zero — gg's
   rule, which keeps every chart on the rectangle gg laid it out on. The vector
@@ -34,7 +33,7 @@ Four things there bite:
   `TestMeasurementAgreesWithTheVectorEmitter` allows. Advances are the font's
   own widths, not gg's whole pixels, and agree with the SVG backend to
   0.01 px.
-- *The module declares Go 1.27.1*, because go-opentype does, and so does
+- *The module declares Go 1.27.1*, because forma needs Go 1.27, and so does
   `backend/window`, which draws through it. The committed workspace says
   1.27.1 for that reason; every other module still declares 1.25, and CI's
   minimum-toolchain job builds them from a workspace that leaves those two out

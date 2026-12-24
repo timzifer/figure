@@ -105,6 +105,7 @@ depends on.
 | [0093](0093-several-symbols-are-a-facet-whose-panels-carry-their-tracks.md) | Several symbols are a facet whose panels carry their own tracks, and a comparison divides each series by its value where the view begins | Proposed | `ErrTrackWithFacet` |
 | [0094](0094-the-raster-backend-is-stilus.md) | The raster backend is stilus, and gg is deprecated before v1 freezes it | Accepted | 0021's revisit |
 | [0095](0095-every-mark-freezes-and-the-audit-decides-which-ship.md) | Every mark freezes with v1, and the audit decides which ones ship | Accepted | #86 |
+| [0096](0096-labels-are-shaped-by-forma.md) | The raster backend's labels are shaped by forma | Accepted | 0094's shaping |
 
 Nothing in §17 is open any more. **§17.7**, the third-party geom and backend
 extension API, was the last, and it was held open on purpose until the
@@ -442,3 +443,7 @@ eighteen marks and forty-two options added since the restart. Discoverability
 is documentation: one table of what each mark reads, which `spec`'s tests hold
 to the encoder, and a package doc with a matrix of options against marks that a test keeps
 current.
+
+**0096 shapes the raster backend's labels**, *Accepted*, with `timzifer/forma`:
+kerning, joining scripts and right-to-left text. The Go fonts do not kern, so no
+figure moved.

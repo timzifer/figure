@@ -1,6 +1,6 @@
 module github.com/timzifer/figure/backend/window
 
-// backend/stilus requires Go 1.27.1, for its font library, and this module
+// backend/stilus requires Go 1.27.1, for forma, and this module
 // draws with it (docs/adr/0094).
 go 1.27.1
 

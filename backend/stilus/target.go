@@ -11,7 +11,7 @@ import (
 	"os"
 
 	"github.com/timzifer/figure/ir"
-	st "github.com/timzifer/stilus"
+	"github.com/timzifer/forma/font"
 )
 
 // Format is an output image format.
@@ -29,13 +29,13 @@ type Option func(*options)
 type options struct {
 	deferred    bool
 	fonts       *fontSet
-	fallback    []*face
+	fallback    []*font.Font
 	fontErr     error
 	jpegQuality int
 }
 
-// WithFont replaces the embedded Go fonts with supplied TrueType or OpenType
-// files.
+// WithFont replaces the embedded Go fonts with supplied files: TrueType or
+// OpenType, also packed as WOFF or WOFF2.
 //
 // Pass bold or italic as nil to reuse regular for that style. Italic is worth
 // supplying for a chart whose labels carry notation: a typesetter sets
@@ -75,6 +75,8 @@ func WithFont(regular, bold, italic []byte) Option {
 // writes for a rune outside its encoding: a label that quietly loses a
 // character says something the data does not.
 //
+// The files can be of any format that [WithFont] reads.
+//
 // It composes with [WithFont] in either order, and the font box stays the
 // chart's own font's, so a fallback glyph in one label does not move the
 // baseline of the row it is in.
@@ -89,7 +91,7 @@ func WithFallbackFont(ttf ...[]byte) Option {
 				o.fontErr = err
 				return
 			}
-			o.fallback = append(o.fallback, f)
+			o.fallback = append(o.fallback, f.font)
 		}
 	}
 }
@@ -129,13 +131,13 @@ func (o options) resolve() (*fontSet, error) {
 		return fonts, nil
 	}
 	cp := *fonts
-	cp.fallback = append(append([]*face(nil), fonts.fallback...), o.fallback...)
+	cp.fallback = append(append([]*font.Font(nil), fonts.fallback...), o.fallback...)
 	return &cp, nil
 }
 
 // open makes a backend for s, drawing into spare if it is the right size and
 // into a new buffer otherwise.
-func (o options) open(s ir.Surface, glyphs *st.GlyphCache, spare *image.RGBA) (*backend, error) {
+func (o options) open(s ir.Surface, text *typesetter, spare *image.RGBA) (*backend, error) {
 	fonts, err := o.resolve()
 	if err != nil {
 		return nil, err
@@ -144,7 +146,7 @@ func (o options) open(s ir.Surface, glyphs *st.GlyphCache, spare *image.RGBA) (*
 	if err != nil {
 		return nil, err
 	}
-	return newBackend(img, s.WidthPx, s.HeightPx, dpr, fonts, glyphs), nil
+	return newBackend(img, s.WidthPx, s.HeightPx, dpr, fonts, text), nil
 }
 
 // MaxSide and MaxPixels bound the pixel buffer a surface may ask for, after
@@ -263,8 +265,8 @@ func (t *target) encode(w io.Writer, img *image.RGBA) error {
 //	// ... draw, resize, draw again ...
 //	img := s.Image()
 //
-// The glyph cache belongs to the surface rather than to a frame, so a chart
-// opened again on the same surface finds its glyphs already rasterised; and so
+// The shaped and rasterised text belongs to the surface rather than to a frame, so a chart
+// opened again on the same surface finds its labels already set; and so
 // do the backend and its canvas, whose path, stroke and coverage buffers are
 // what make a steady frame allocate nothing in the rasterizer, and the pixel
 // buffer, which a chart rendered again at the same size draws into rather than
@@ -272,11 +274,11 @@ func (t *target) encode(w io.Writer, img *image.RGBA) error {
 //
 // A Surface draws one chart at a time and is not safe for concurrent use.
 type Surface struct {
-	opts   options
-	glyphs st.GlyphCache
-	b      *backend  // the last backend, kept for the next Open after Close
-	open   bool      // b is drawing a chart rather than waiting to be reused
-	d      *deferred // the backend of a [Deferred] surface, instead of b
+	opts options
+	text typesetter
+	b    *backend  // the last backend, kept for the next Open after Close
+	open bool      // b is drawing a chart rather than waiting to be reused
+	d    *deferred // the backend of a [Deferred] surface, instead of b
 }
 
 // NewSurface returns an in-memory target. It takes the same options as the file
@@ -289,7 +291,7 @@ func NewSurface(opts ...Option) *Surface {
 // that is already open replaces what it held.
 func (s *Surface) Open(sf ir.Surface) (ir.Backend, error) {
 	if s.opts.deferred {
-		d, err := s.opts.openDeferred(sf, &s.glyphs)
+		d, err := s.opts.openDeferred(sf, &s.text)
 		if err != nil {
 			return nil, err
 		}
@@ -297,7 +299,7 @@ func (s *Surface) Open(sf ir.Surface) (ir.Backend, error) {
 		return d, nil
 	}
 	if s.b == nil {
-		b, err := s.opts.open(sf, &s.glyphs, nil)
+		b, err := s.opts.open(sf, &s.text, nil)
 		if err != nil {
 			return nil, err
 		}

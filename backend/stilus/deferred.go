@@ -48,7 +48,7 @@ type deferred struct {
 	ended bool // Flush ended a frame: the next drawing call starts a new one
 }
 
-func (o options) openDeferred(s ir.Surface, glyphs *st.GlyphCache) (*deferred, error) {
+func (o options) openDeferred(s ir.Surface, text *typesetter) (*deferred, error) {
 	fonts, err := o.resolve()
 	if err != nil {
 		return nil, err
@@ -61,7 +61,7 @@ func (o options) openDeferred(s ir.Surface, glyphs *st.GlyphCache) (*deferred, e
 		dpr = 1
 	}
 	d := &deferred{
-		b: newBackend(nil, s.WidthPx, s.HeightPx, dpr, fonts, glyphs),
+		b: newBackend(nil, s.WidthPx, s.HeightPx, dpr, fonts, text),
 		w: s.WidthPx, h: s.HeightPx, dpr: dpr,
 	}
 	d.rec = ir.NewRecorder(d.b)
