@@ -7,6 +7,8 @@
 [![CI](https://github.com/timzifer/figure/actions/workflows/ci.yml/badge.svg)](https://github.com/timzifer/figure/actions/workflows/ci.yml)
 [![Coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Ftimzifer%2Ffigure%2Fmain%2Fdocs%2Fcoverage.json)](https://github.com/timzifer/figure/actions/workflows/ci.yml)
 [![Go Reference](https://pkg.go.dev/badge/github.com/timzifer/figure.svg)](https://pkg.go.dev/github.com/timzifer/figure)
+[![Release](https://img.shields.io/github/v/release/timzifer/figure?filter=v*)](https://github.com/timzifer/figure/releases)
+[![Go version](https://img.shields.io/github/go-mod/go-version/timzifer/figure)](go.mod)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 **A grammar-driven plotting library for Go: one model, many backends, runs
