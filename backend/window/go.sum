@@ -28,10 +28,10 @@ github.com/timzifer/figure v0.15.0 h1:OyOATrivZXHJLo3fCREeQiXRcJNaaBdp6dlc/1A3fQ
 github.com/timzifer/figure v0.15.0/go.mod h1:q8KmlPjxcoOTgAe9gR4RNdTCwTb2bzA9CDlNIyzbXtE=
 github.com/timzifer/figure/backend/stilus v0.15.1 h1:UdVG2/Ryx/DsEwvySiYw2artkq3PICN8dwVoKHu9Ex0=
 github.com/timzifer/figure/backend/stilus v0.15.1/go.mod h1:BCFka8OA+JtGTDcuztOE8wb0uaNLWeJkVCVk2aHfpX8=
-github.com/timzifer/stilus v0.19.0 h1:KgOwrdJStW4RscuE5GW9bkVnCt88gHH5GxveZhAxezM=
-github.com/timzifer/stilus v0.19.0/go.mod h1:J8uybarHVrCcMUgRwrEkZOw5USCYqbIcfqjTGm2pB2o=
-github.com/timzifer/stilus/gpu v0.8.1 h1:7mY7eMc/uV5yxTh+BkMHS1jQixu4jMdwWy/qkaaCIpY=
-github.com/timzifer/stilus/gpu v0.8.1/go.mod h1:ixAqpgl/VMyqHq+CiBHda8rNTBwk2Y23W9MvrOGN0wM=
+github.com/timzifer/stilus v0.20.0 h1:GsqwnnwdoHqtNvEgHnvIiekAiKrrQqpujfjWBKZwTng=
+github.com/timzifer/stilus v0.20.0/go.mod h1:J8uybarHVrCcMUgRwrEkZOw5USCYqbIcfqjTGm2pB2o=
+github.com/timzifer/stilus/gpu v0.8.2 h1:7fQ733Wy1//T0KViCzOZ8Ar7CtaqETaLo/zm599L7mE=
+github.com/timzifer/stilus/gpu v0.8.2/go.mod h1:y9LWDqo2q+Css3hmnaqSkBErGbbjJ1Qzm3lqgx3bjW4=
 github.com/ulikunitz/xz v0.5.8/go.mod h1:nbz6k7qbPmH4IRqmfOplQw/tblSgqTqBwxkY0oWt/14=
 golang.org/x/sys v0.47.0 h1:o7XGOvZQCADBQQ4Y7VNq2dRWQR7JmOUW8Kxx4ZsNgWs=
 golang.org/x/sys v0.47.0/go.mod h1:4GL1E5IUh+htKOUEOaiffhrAeqysfVGipDYzABqnCmw=
